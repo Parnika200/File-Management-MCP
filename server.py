@@ -26,16 +26,38 @@ def list_files() -> list:
     return items
 
 @mcp.tool()
-def read_file(name:str)->str:
-    filepath = (BASE_DIR / name).resolve()
+def read_file(filename: str) -> str:
+    """Read the contents of a file in the workspace."""
 
-    if not filepath.is_relative_to(BASE_DIR.resolve()):
-       return "Access denied."
-    if not filepath.exists():
-        return "not file found"
-    if not filepath.is_file():
-        return "this is not a file"
-    return filepath.read_text(encoding="utf-8")
+    file_path = (BASE_DIR / filename).resolve()
+
+    if not file_path.is_relative_to(BASE_DIR.resolve()):
+        return "Access denied."
+
+    if not file_path.exists():
+        return "File does not exist."
+
+    if not file_path.is_file():
+        return "This is not a file."
+
+    return file_path.read_text(encoding="utf-8")
+
+
+@mcp.tool()
+def create_file(filename: str, content: str) -> str:
+    
+
+    file_path = (BASE_DIR / filename).resolve()
+
+    if not file_path.is_relative_to(BASE_DIR.resolve()):
+        return "Access denied."
+
+    if file_path.exists():
+        return "File already exists."
+
+    file_path.write_text(content, encoding="utf-8")
+
+    return f"{filename} created successfully."
 
 
 if __name__ == "__main__":
