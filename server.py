@@ -59,5 +59,39 @@ def create_file(filename: str, content: str) -> str:
     return f"{filename} created successfully."
 
 
+@mcp.tool()
+def delete_file(filename: str) -> str:
+    """Delete a file from the workspace."""
+
+    file_path = (BASE_DIR / filename).resolve()
+
+    if not file_path.is_relative_to(BASE_DIR.resolve()):
+        return "Access denied."
+
+    if not file_path.exists():
+        return "File does not exist."
+
+    if not file_path.is_file():
+        return "This is not a file."
+
+    file_path.unlink()
+
+    return f"{filename} deleted successfully."
+
+
+@mcp.tool()
+def search_files(keyword: str) -> list[str]:
+    """search specific files"""
+
+    results = []
+
+    for file in BASE_DIR.iterdir():
+
+        if keyword.lower() in file.name.lower():
+            results.append(file.name)
+
+    return results
+
+
 if __name__ == "__main__":
     mcp.run()
