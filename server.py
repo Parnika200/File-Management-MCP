@@ -45,7 +45,6 @@ def read_file(filename: str) -> str:
 
 @mcp.tool()
 def create_file(filename: str, content: str) -> str:
-    
 
     file_path = (BASE_DIR / filename).resolve()
 
