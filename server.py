@@ -94,7 +94,7 @@ def search_files(keyword: str) -> list[str]:
 
 @mcp.tool()
 def append_file(filename: str, content: str) -> str:
-    """Append new content to an existing file."""
+    """Append new content to file."""
 
     file_path = (BASE_DIR / filename).resolve()
 
@@ -111,6 +111,26 @@ def append_file(filename: str, content: str) -> str:
         file.write("\n" + content)
 
     return f"Content added to {filename} successfully."
+
+
+@mcp.tool()
+def update_file(filename: str, content: str) -> str:
+    """update files"""
+
+    file_path = (BASE_DIR / filename).resolve()
+
+    if not file_path.is_relative_to(BASE_DIR.resolve()):
+        return "Access denied."
+
+    if not file_path.exists():
+        return "File does not exist."
+
+    if not file_path.is_file():
+        return "This is not a file."
+
+    file_path.write_text(content, encoding="utf-8")
+
+    return f"{filename} updated successfully."
 
 if __name__ == "__main__":
     mcp.run()
